@@ -851,7 +851,7 @@ fn test_zeroize() {
     hasher.zeroize();
     assert_eq!(hasher.chunk_state.cv, [0; 8]);
     assert_eq!(hasher.chunk_state.chunk_counter, 0);
-    assert_eq!(hasher.chunk_state.buf, [0; 64]);
+    assert_eq!(*hasher.chunk_state.buf, [0; 64]);
     assert_eq!(hasher.chunk_state.buf_len, 0);
     assert_eq!(hasher.chunk_state.blocks_compressed, 0);
     assert_eq!(hasher.chunk_state.flags, 0);
@@ -877,7 +877,7 @@ fn test_zeroize() {
 
     output_reader.zeroize();
     assert_eq!(output_reader.inner.input_chaining_value, [0; 8]);
-    assert_eq!(output_reader.inner.block, [0; 64]);
+    assert_eq!(*output_reader.inner.block, [0; 64]);
     assert_eq!(output_reader.inner.counter, 0);
     assert_eq!(output_reader.inner.block_len, 0);
     assert_eq!(output_reader.inner.flags, 0);

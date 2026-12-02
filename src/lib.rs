@@ -461,12 +461,6 @@ impl DerefMut for Aligned64 {
     }
 }
 
-impl PartialEq<[u8; BLOCK_LEN]> for Aligned64 {
-    fn eq(&self, other: &[u8; BLOCK_LEN]) -> bool {
-        self.0 == *other
-    }
-}
-
 #[cfg(feature = "zeroize")]
 impl Zeroize for Aligned64 {
     fn zeroize(&mut self) {
